@@ -1,0 +1,17 @@
+{
+  "hotelId": 1,
+  "dateFrom": "2025-06-01",
+  "dateTo": "2025-06-03",
+  "numAdults": 2,
+  "numChildren": 0,
+  "firstName": "Kotlin",
+  "lastName": "User",
+  "email": "kotlin.user@example.com",
+  "phone": "555-987-6543",
+  "countryId": 21,
+  "stateId": 1,
+  "address1": "789 Pine Rd",
+  "city": "Kotlinville",
+  "postcode": "12345",
+  "expectedTotalPrice": 1512.50
+}

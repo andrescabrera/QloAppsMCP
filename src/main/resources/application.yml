@@ -1,0 +1,42 @@
+qloapps:
+  api:
+    baseUrl: https://pms.vzla.travel/api
+    username: 2KILK6Y3SH5W6ALA42GD4FES28CIQ4HC
+    password: "" # Keep this empty as per Postman collection
+
+spring:
+  application:
+    name: qloappsmcp
+  main:
+    web-application-type: reactive # Explicitly set for reactive stack
+    banner-mode: off
+  docker:
+    compose:
+      enabled: false
+  ai:
+    mcp:
+      server:
+        enabled: true
+        sse-endpoint: /api/v1/sse
+        prompt-change-notification: true
+        resource-change-notification: true
+        tool-change-notification: true
+        sse-message-endpoint: /api/v1/mcp
+        type: async
+        version: 1.0.0
+        stdio: false
+        name: qloappsmcp
+        instructions: "This server provides availability and booking flows to book on a Hotel PMS"
+        capabilities:
+          completion: true
+          prompt: true
+          resource: true
+          tool: true
+server:
+  port: 8092
+logging:
+  level:
+    io.modelcontextprotocol: TRACE
+    root: trace
+  file:
+    name: mcp.log
